@@ -24,9 +24,6 @@ from src.functions import (
     evaluate,
     is_blunder,
     classify_move,
-    precompute_boards,
-    get_best_move,
-    eval_bar_html,
 )
 
 # ============================================================================
@@ -135,7 +132,7 @@ def run_chess_analysis(
 
     if moves.empty:
         print("⚠️ No moves found after filtering")
-        return pd.DataFrame()
+        return pd.DataFrame(), pd.DataFrame()
 
     print(f"✅ Games selected: {len(selected_games)}")
     print(f"✅ Moves selected: {len(moves)}")
@@ -160,119 +157,116 @@ def run_chess_analysis(
     # PROCESS
     # -----------------------------
     rows = []
-    with tqdm(
-        total=len(moves), desc="Analyzing moves", unit="move", colour="RED"
-    ) as pbar:
-        for game_id, game_df in moves.groupby("uuid"):
-            board = chess.Board()
-            game_df = game_df.sort_values("move_index", ascending=True)
-            eval_current = 0
-            clock_before, clock_after = {}, {}
+    try:
+        with tqdm(
+            total=len(moves), desc="Analyzing moves", unit="move", colour="RED"
+        ) as pbar:
+            for game_id, game_df in moves.groupby("uuid"):
+                board = chess.Board()
+                game_df = game_df.sort_values("move_index", ascending=True)
+                eval_current = 0
+                clock_before, clock_after = {}, {}
 
-            for _, row in game_df.iterrows():
-                eval_before = eval_current
+                for _, row in game_df.iterrows():
+                    eval_before = eval_current
 
-                try:
-                    move = board.parse_san(row["move"])
-                    board.push(move)
-                    fen = board.fen()
-                except Exception as e:
-                    print(f"Error: {e} at game {game_id} in move {row['move_index']}")
-                    continue
+                    try:
+                        move = board.parse_san(row["move"])
+                        board.push(move)
+                        fen = board.fen()
+                    except Exception as e:
+                        print(f"Error: {e} at game {game_id} in move {row['move_index']}")
+                        continue
 
-                cache_key = get_cache_key(game_id, row["move_no"], row["turn"])
+                    cache_key = get_cache_key(game_id, row["move_no"], row["turn"])
 
-                if should_compute(cache, cache_key, depth):
-                    if engine is None:
-                        engine = chess.engine.SimpleEngine.popen_uci(
-                            str(STOCKFISH_PATH)
-                        )
+                    if should_compute(cache, cache_key, depth):
+                        if engine is None:
+                            engine = chess.engine.SimpleEngine.popen_uci(
+                                str(STOCKFISH_PATH)
+                            )
 
-                    if board.is_checkmate():
-                        eval_after = eval_before
+                        if board.is_checkmate():
+                            eval_after = 10000 if board.turn == chess.BLACK else -10000
+                        else:
+                            eval_after = evaluate(board, engine, depth)
+
+                        cache[cache_key] = {"depth": depth, "eval": eval_after, "fen": fen}
+                        computed_count += 1
                     else:
-                        eval_after = evaluate(board, engine, depth)
+                        eval_after = cache[cache_key]["eval"]
+                        cached_count += 1
 
-                    cache[cache_key] = {"depth": depth, "eval": eval_after, "fen": fen}
-                    computed_count += 1
-                else:
-                    eval_after = cache[cache_key]["eval"]
-                    cached_count += 1
+                    if computed_count > 0 and computed_count % 100 == 0:
+                        save_cache(cache)
 
-                if board.is_checkmate():
-                    eval_after = eval_before
+                    eval_current = eval_after
+                    
+                    if row["turn"] == "white":
+                        delta = eval_after - eval_before
+                    else:
+                        delta = eval_before - eval_after
 
-                if computed_count > 0 and computed_count % 100 == 0:
-                    save_cache(cache)
+                    blunder_flag = is_blunder(delta)
+                    is_my_move = row["my_move"]
 
-                eval_current = eval_after
-
-                if row["turn"] == "white":
-                    delta = eval_after - eval_before
-                else:
-                    delta = eval_before - eval_after
-
-                blunder_flag = is_blunder(delta)
-                is_my_move = row["my_move"]
-
-                blunder_type = (
-                    "my_blunder"
-                    if blunder_flag and is_my_move
-                    else (
-                        "opponent_blunder"
-                        if blunder_flag and not is_my_move
-                        else "no_blunder"
+                    blunder_type = (
+                        "my_blunder"
+                        if blunder_flag and is_my_move
+                        else (
+                            "opponent_blunder"
+                            if blunder_flag and not is_my_move
+                            else "no_blunder"
+                        )
                     )
-                )
 
-                total_time = float(row["time_control"].split("+")[0]) if row["time_class"] != "daily"  else 86400.0
-                increment = (
-                    float(row["time_control"].split("+")[1])
-                    if "+" in row["time_control"]
-                    else 0
-                )
+                    total_time = float(row["time_control"].split("+")[0]) if row["time_class"] != "daily"  else 86400.0
+                    increment = (
+                        float(row["time_control"].split("+")[1])
+                        if "+" in row["time_control"]
+                        else 0
+                    )
 
-                turn = row["turn"]
+                    turn = row["turn"]
 
-                clock_before[turn] = (
-                    clock_after.get(turn) if row["move_no"] != 1 else total_time
-                )
+                    clock_before[turn] = (
+                        clock_after.get(turn) if row["move_no"] != 1 else total_time
+                    )
 
-                clock_after[turn] = row["clock_sec"]
+                    clock_after[turn] = row["clock_sec"]
 
-                rows.append(
-                    {
-                        "link_id": row["link_id"],
-                        "uuid": game_id,
-                        "result": row["result"],
-                        "move_index": row["move_index"],
-                        "move_no": row["move_no"],
-                        "player": row["turn"],
-                        "move": row["move"],
-                        "clock_before": clock_before.get(turn),
-                        "clock_after": clock_after.get(turn),
-                        "thinking_time": round(
-                            clock_before.get(turn) - clock_after.get(turn) + increment,2),
-                        "my_move": is_my_move,
-                        "eval_before": eval_before,
-                        "eval_after": eval_after,
-                        "delta": delta,
-                        "blunder": blunder_flag,
-                        "blunder_type": blunder_type,
-                        "move_type": classify_move(delta),
-                        "fen": fen,
-                        "end_time": row["end_time"],
-                    }
-                )
-                pbar.update(1)
+                    rows.append(
+                        {
+                            "link_id": row["link_id"],
+                            "uuid": game_id,
+                            "result": row["result"],
+                            "move_index": row["move_index"],
+                            "move_no": row["move_no"],
+                            "player": row["turn"],
+                            "move": row["move"],
+                            "clock_before": clock_before.get(turn),
+                            "clock_after": clock_after.get(turn),
+                            "thinking_time": round(
+                                clock_before.get(turn) - clock_after.get(turn) + increment,2),
+                            "my_move": is_my_move,
+                            "eval_before": eval_before,
+                            "eval_after": eval_after,
+                            "delta": delta,
+                            "blunder": blunder_flag,
+                            "blunder_type": blunder_type,
+                            "move_type": classify_move(delta),
+                            "fen": fen,
+                            "end_time": row["end_time"],
+                        }
+                    )
+                    pbar.update(1)
+    finally:
+        if engine:
+            engine.quit()
 
     if use_cache:
-        save_cache(cache)
+        save_cache(cache, pretty=True)
         print(f"💾 Saved {len(cache)} evaluations to cache {' '*30}")
-
-    # Close engine if it was started
-    if engine:
-        engine.quit()
 
     result_df = pd.DataFrame(rows)
     moves_df_new = update_moves(moves_df, verbose=False)
