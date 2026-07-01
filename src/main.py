@@ -265,7 +265,7 @@ def run_chess_analysis(
             engine.quit()
 
     if use_cache:
-        save_cache(cache, pretty=True)
+        save_cache(cache)
         print(f"💾 Saved {len(cache)} evaluations to cache {' '*30}")
 
     result_df = pd.DataFrame(rows)

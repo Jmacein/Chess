@@ -1,0 +1,101 @@
+[
+    {
+        "url": "https://www.chess.com/game/daily/627941",
+        "pgn": "[Event \"Let's Play!\"]\n[Site \"Chess.com\"]\n[Date \"2007.10.16\"]\n[Round \"-\"]\n[White \"mib1234\"]\n[Black \"Perry\"]\n[Result \"0-1\"]\n[Timezone \"UTC\"]\n[ECO \"A41\"]\n[ECOUrl \"https://www.chess.com/openings/Queens-Pawn-Opening-1...d6\"]\n[UTCDate \"2007.10.16\"]\n[UTCTime \"01:21:40\"]\n[WhiteElo \"1200\"]\n[BlackElo \"1200\"]\n[TimeControl \"1/259200\"]\n[Termination \"Perry won on time\"]\n[StartTime \"01:21:40\"]\n[EndDate \"2007.10.21\"]\n[EndTime \"01:40:01\"]\n[Link \"https://www.chess.com/game/daily/627941\"]\n\n1. d4 d6 0-1\n",
+        "time_control": "1/259200",
+        "end_time": 1192930801,
+        "rated": true,
+        "accuracies": {
+            "white": 100,
+            "black": 100
+        },
+        "tcn": "lBZR",
+        "uuid": "258b827e-7b86-11dc-83ad-00000001000b",
+        "initial_setup": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "start_time": 1192497700,
+        "time_class": "daily",
+        "rules": "chess",
+        "white": {
+            "rating": 1200,
+            "result": "timeout",
+            "@id": "https://api.chess.com/pub/player/mib1234",
+            "username": "mib1234",
+            "uuid": "d4b65bf0-78fe-11dc-8029-000000000000"
+        },
+        "black": {
+            "rating": 1200,
+            "result": "win",
+            "@id": "https://api.chess.com/pub/player/perry",
+            "username": "Perry",
+            "uuid": "a302fed6-7b85-11dc-803d-000000000000"
+        },
+        "eco": "https://www.chess.com/openings/Queens-Pawn-Opening-1...d6"
+    },
+    {
+        "url": "https://www.chess.com/game/daily/778581",
+        "pgn": "[Event \"chess\"]\n[Site \"Chess.com\"]\n[Date \"2007.10.22\"]\n[Round \"-\"]\n[White \"jiff\"]\n[Black \"Perry\"]\n[Result \"0-1\"]\n[Timezone \"UTC\"]\n[ECO \"A00\"]\n[ECOUrl \"https://www.chess.com/openings/Saragossa-Opening\"]\n[UTCDate \"2007.10.22\"]\n[UTCTime \"01:04:33\"]\n[WhiteElo \"914\"]\n[BlackElo \"1301\"]\n[TimeControl \"1/259200\"]\n[Termination \"Perry won by checkmate\"]\n[StartTime \"01:04:33\"]\n[EndDate \"2007.10.23\"]\n[EndTime \"00:35:13\"]\n[Link \"https://www.chess.com/game/daily/778581\"]\n\n1. c3 e6 2. Qb3 d5 3. Qa3 Bxa3 4. bxa3 Qd6 5. d3 d4 6. f4 e5 7. e3 Bf5 8. e4 g6 9. exf5 gxf5 10. Ne2 Qd5 11. Ng3 Nh6 12. Nh5 Rg8 13. Nf6+ Kf8 14. Nxh7+ Kg7 15. Be2 Kxh7 16. a4 Qxg2 17. Bf1 Qxh1 18. Nd2 Rg2 19. a3 Rxh2 20. fxe5 Qg1 21. cxd4 Qxd4 22. Rb1 Rh1 23. Rxb7 Qxd3 24. Rxc7 Ng4 25. Rxf7+ Kg6 26. Re7 Ne3 27. Re6+ Kf7 28. Rd6 Qxf1+ 29. Nxf1 Nxf1 30. Ke2 Rh2+ 31. Kxf1 Nd7 32. Rxd7+ Ke8 33. Rg7 Rc8 34. Rg8+ Kd7 35. Rg7+ Ke8 36. Kg1 Rhc2 37. Rg8+ Kd7 38. Rg7+ Kc6 39. Rg6+ Kd5 40. Rd6+ Kxe5 41. Rh6 Rxc1+ 42. Kg2 R8c3 43. Rh1 R1c2+ 44. Kg1 Rg3+ 45. Kf1 Rxa3 46. Kg1 Rxa4 47. Rh2 Rc1+ 48. Kg2 a5 49. Rh5 Ra2+ 50. Kh3 a4 51. Rh4 a3 52. Rh5 Rf2 53. Kh4 a2 54. Kg5 a1=Q 55. Rh4 Rh1 56. Rxh1 Qxh1 57. Kg6 Rg2+ 58. Kf7 f4 59. Ke7 f3 60. Kf7 f2 61. Ke7 f1=Q 62. Kd7 Rg7+ 63. Kc8 Qa8# 0-1\n",
+        "time_control": "1/259200",
+        "end_time": 1193099713,
+        "rated": true,
+        "accuracies": {
+            "white": 63.52,
+            "black": 66.42
+        },
+        "tcn": "ks0SdrZJrq9qjq7RltJBnDSKmu6LuC2UCLULgmRJmw!VwN?!NT89T392fm23qyJomfohbl!oiqopDKhgsBgBabphbXBtXYVEY13U10Eu0SU1SRtflfufemhpmf5ZRZ18Z2462!8Z!2Z8fgpk2!8Z!2ZQ2UQJURJKRVkcgo6sVhckogswgfwqfgqyhpkcgoWGpNyioxGyNFyqFNinxFqiFMiaNFchFhahMUnoU1LD10Dv01vn10nf0Zo2Z6h4",
+        "uuid": "bfe244e4-803a-11dc-8245-00000001000b",
+        "initial_setup": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "start_time": 1193015073,
+        "time_class": "daily",
+        "rules": "chess",
+        "white": {
+            "rating": 914,
+            "result": "checkmated",
+            "@id": "https://api.chess.com/pub/player/jiff",
+            "username": "jiff",
+            "uuid": "7a23c38c-8036-11dc-8047-000000000000"
+        },
+        "black": {
+            "rating": 1301,
+            "result": "win",
+            "@id": "https://api.chess.com/pub/player/perry",
+            "username": "Perry",
+            "uuid": "a302fed6-7b85-11dc-803d-000000000000"
+        },
+        "eco": "https://www.chess.com/openings/Saragossa-Opening"
+    },
+    {
+        "url": "https://www.chess.com/game/daily/803861",
+        "pgn": "[Event \"ninja chess\"]\n[Site \"Chess.com\"]\n[Date \"2007.10.23\"]\n[Round \"-\"]\n[White \"jiff\"]\n[Black \"Perry\"]\n[Result \"1-0\"]\n[Timezone \"UTC\"]\n[ECO \"B20\"]\n[ECOUrl \"https://www.chess.com/openings/Sicilian-Defense-Staunton-Cochrane-Variation\"]\n[UTCDate \"2007.10.23\"]\n[UTCTime \"00:38:21\"]\n[WhiteElo \"1090\"]\n[BlackElo \"1035\"]\n[TimeControl \"1/259200\"]\n[Termination \"jiff won on time\"]\n[StartTime \"00:38:21\"]\n[EndDate \"2007.10.26\"]\n[EndTime \"00:50:03\"]\n[Link \"https://www.chess.com/game/daily/803861\"]\n\n1. c4 c5 2. e4 Qa5 3. a3 Qc7 4. d3 1-0\n",
+        "time_control": "1/259200",
+        "end_time": 1193359803,
+        "rated": true,
+        "accuracies": {
+            "white": 85.33,
+            "black": 12.32
+        },
+        "tcn": "kAYImC7GiqGYlt",
+        "uuid": "414fdbde-8100-11dc-835d-00000001000b",
+        "initial_setup": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "start_time": 1193099901,
+        "time_class": "daily",
+        "rules": "chess",
+        "white": {
+            "rating": 1090,
+            "result": "win",
+            "@id": "https://api.chess.com/pub/player/jiff",
+            "username": "jiff",
+            "uuid": "7a23c38c-8036-11dc-8047-000000000000"
+        },
+        "black": {
+            "rating": 1035,
+            "result": "timeout",
+            "@id": "https://api.chess.com/pub/player/perry",
+            "username": "Perry",
+            "uuid": "a302fed6-7b85-11dc-803d-000000000000"
+        },
+        "eco": "https://www.chess.com/openings/Sicilian-Defense-Staunton-Cochrane-Variation"
+    }
+]
